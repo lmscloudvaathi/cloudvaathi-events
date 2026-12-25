@@ -4,6 +4,7 @@ import { AuroraBg } from "@/components/aurora-bg";
 import { GatedPrice } from "@/components/gated-price";
 import { ProgramDetailCta } from "@/components/program-detail-cta";
 import { ProgramJsonLd } from "@/components/program-json-ld";
+import { ProgramRoadmapHint } from "@/components/roadmap-link";
 import { ProgramStatusBadge } from "@/components/program-status-badge";
 import { RoutePendingFallback } from "@/components/route-pending-fallback";
 import { SampleSessionButton } from "@/components/sample-session";
@@ -179,6 +180,7 @@ function EventDetail() {
                 size="hero"
                 signedInHint={event.price <= 0 ? "Free · open to all" : "Per participant"}
               />
+              <ProgramRoadmapHint />
               <div className="my-5 h-px bg-border/60" />
               <ProgramDetailCta program={program} />
             </aside>

@@ -5,6 +5,7 @@ import { CohortAvailabilityLabel } from "@/components/cohort-availability-label"
 import { FounderPortrait } from "@/components/founder-portrait";
 import { CardScroll } from "@/components/h-scroll";
 import { JumpLink } from "@/components/jump-link";
+import { RoadmapLink } from "@/components/roadmap-link";
 import { SampleSessionButton } from "@/components/sample-session";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -104,12 +105,15 @@ function HeroActions({ className }: { className?: string }) {
   const siteMode = useSiteMode();
   return (
     <div className={className}>
+      <RoadmapLink className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-neon px-7 py-3.5 text-sm font-semibold text-primary-foreground glow-cyan transition-transform hover:scale-105 sm:w-auto">
+        Get my free roadmap
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </RoadmapLink>
       <JumpLink
         href={eventsHref(siteMode, "/#upcoming")}
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-neon px-7 py-3.5 text-sm font-semibold text-primary-foreground glow-cyan transition-transform hover:scale-105 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full glass px-7 py-3.5 text-sm font-semibold text-foreground hover:border-primary sm:w-auto"
       >
         Explore Upcoming Programs
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </JumpLink>
       <Link
         to="/about"
@@ -171,14 +175,14 @@ export function MarketingHome({ courses, events }: CatalogLists) {
             </p>
           </div>
 
+          <HeroActions className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:col-start-1 lg:row-start-2 lg:justify-start" />
+
           <FounderPortrait
             priority
             className="lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:justify-self-end"
           />
 
-          <TrustStrip className="lg:col-start-1 lg:row-start-2" />
-
-          <HeroActions className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:col-start-1 lg:row-start-3 lg:justify-start" />
+          <TrustStrip className="lg:col-start-1 lg:row-start-3" />
         </div>
       </section>
 
@@ -334,9 +338,12 @@ export function MarketingHome({ courses, events }: CatalogLists) {
             cybersecurity or AI.
           </p>
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <RoadmapLink className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-neon px-8 py-3.5 text-sm font-semibold text-primary-foreground glow-cyan transition-transform hover:scale-105">
+              Get my free roadmap <ArrowRight className="h-4 w-4" />
+            </RoadmapLink>
             <JumpLink
               href={eventsHref(siteMode, "/#upcoming")}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-neon px-8 py-3.5 text-sm font-semibold text-primary-foreground glow-cyan transition-transform hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-8 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary/60"
             >
               Explore Upcoming Programs <ArrowRight className="h-4 w-4" />
             </JumpLink>

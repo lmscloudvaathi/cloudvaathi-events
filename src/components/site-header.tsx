@@ -2,6 +2,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { LayoutList, LogOut } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { JumpLink } from "@/components/jump-link";
+import { RoadmapLink } from "@/components/roadmap-link";
 import { SiteMobileNav, SiteNavBar } from "@/components/site-nav-bar";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { eventsHref, useIsEventsSite, useSiteMode } from "@/lib/site-mode";
@@ -27,6 +28,9 @@ export function SiteHeader() {
         <SiteNavBar />
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <RoadmapLink className="inline-flex items-center rounded-md px-2 py-2 text-xs font-semibold text-foreground hover:bg-secondary/60 sm:px-2.5 sm:text-sm">
+            Free Roadmap
+          </RoadmapLink>
           {showAuth ? (
             loading ? (
               <span className="hidden h-8 w-20 animate-pulse rounded-md bg-muted/40 sm:inline" aria-hidden />

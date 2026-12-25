@@ -5,6 +5,7 @@ import { ProgramCard } from "@/components/program-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { JumpLink } from "@/components/jump-link";
+import { RoadmapLink } from "@/components/roadmap-link";
 import { CONTACT_EMAIL, FOUNDER_NAME } from "@/lib/site-config";
 import { lmsSiteUrl } from "@/lib/site-mode-shared";
 import {
@@ -167,6 +168,9 @@ export function EventsCatalog({ courses, events }: CatalogData) {
             >
               Join Waitlist
             </a>
+            <RoadmapLink className="inline-flex items-center justify-center rounded-full border border-border px-7 py-3 text-sm font-semibold">
+              Get my free roadmap
+            </RoadmapLink>
             <JumpLink
               href={lmsSiteUrl()}
               newTab

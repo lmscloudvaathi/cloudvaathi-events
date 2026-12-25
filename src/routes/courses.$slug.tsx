@@ -5,6 +5,7 @@ import { AuroraBg } from "@/components/aurora-bg";
 import { GatedPrice } from "@/components/gated-price";
 import { ProgramDetailCta } from "@/components/program-detail-cta";
 import { ProgramJsonLd } from "@/components/program-json-ld";
+import { ProgramRoadmapHint } from "@/components/roadmap-link";
 import { ProgramStatusBadge } from "@/components/program-status-badge";
 import { RoutePendingFallback } from "@/components/route-pending-fallback";
 import { SampleSessionButton } from "@/components/sample-session";
@@ -301,6 +302,7 @@ function CourseDetail() {
                 size="hero"
                 signedInHint={course.price <= 0 ? "No payment required" : "One-time · GST included"}
               />
+              <ProgramRoadmapHint />
               <div className="my-5 h-px bg-border/60" />
               <ul className="space-y-2 text-sm">
                 <li className="flex justify-between">
