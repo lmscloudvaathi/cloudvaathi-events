@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { roadmapPageResponse } from "./lib/roadmap-page";
 import { runWithCloudflareBindings, closeWorkerMysql } from "./lib/server/env";
 
 type ServerEntry = {
@@ -86,7 +87,7 @@ export default {
       env ?? {},
       async () => {
         try {
-          const early = faviconIcoRedirect(request);
+          const early = faviconIcoRedirect(request) ?? roadmapPageResponse(request);
           if (early) return early;
 
           const handler = await getServerEntry();

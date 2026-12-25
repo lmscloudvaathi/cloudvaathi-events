@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as MyRegistrationsRouteImport } from './routes/my-registrations'
@@ -46,6 +47,11 @@ const TermsRoute = TermsRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RefundRoute = RefundRouteImport.update({
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/my-registrations': typeof MyRegistrationsRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
+  '/roadmap': typeof RoadmapRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByTo {
   '/my-registrations': typeof MyRegistrationsRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
+  '/roadmap': typeof RoadmapRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/my-registrations': typeof MyRegistrationsRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
+  '/roadmap': typeof RoadmapRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
     | '/my-registrations'
     | '/privacy'
     | '/refund'
+    | '/roadmap'
     | '/signup'
     | '/terms'
     | '/testimonials'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/my-registrations'
     | '/privacy'
     | '/refund'
+    | '/roadmap'
     | '/signup'
     | '/terms'
     | '/testimonials'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/my-registrations'
     | '/privacy'
     | '/refund'
+    | '/roadmap'
     | '/signup'
     | '/terms'
     | '/testimonials'
@@ -312,6 +324,7 @@ export interface RootRouteChildren {
   MyRegistrationsRoute: typeof MyRegistrationsRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
+  RoadmapRoute: typeof RoadmapRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
   TestimonialsRoute: typeof TestimonialsRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/refund': {
@@ -559,6 +579,7 @@ const rootRouteChildren: RootRouteChildren = {
   MyRegistrationsRoute: MyRegistrationsRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,
+  RoadmapRoute: RoadmapRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
   TestimonialsRoute: TestimonialsRoute,
